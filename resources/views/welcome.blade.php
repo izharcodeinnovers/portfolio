@@ -260,6 +260,27 @@
         /* small animation helper (applies when we set inline style with IntersectionObserver) */
         [data-animate="true"]{ animation: fadeInUp .72s ease both; }
         @keyframes fadeInUp { from { transform: translateY(20px); opacity:0 } to { transform: translateY(0); opacity:1 } }
+        .profile-image{
+            width:100%;
+            max-width:300px;
+            height:300px;
+            border-radius:50%;
+            overflow:hidden;
+            margin:0 auto;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:#e5e7eb; /* fallback */
+        }
+
+        .profile-image img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:center;
+            display:block;
+        }
+
     </style>
 </head>
 <body>
@@ -301,9 +322,17 @@
     <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About Me</h2>
         <div class="about-content" data-animate="true">
-            <div class="profile-image" aria-hidden="true">
-                <img src="{{ asset('profile/izahar.jpg') }}" alt="Profile Image">
+{{--            <div class="profile-image" aria-hidden="true">--}}
+{{--                <img src="{{ asset('profile/izahar.jpg') }}" alt="Profile Image"/>--}}
+{{--            </div>--}}
+            <div class="profile-image">
+                <img
+                    src="{{ asset('profile/izahar.jpg') }}"
+                    alt="Profile Image"
+                    loading="lazy"
+                />
             </div>
+
             <div class="about-text">
                 <h3>Professional Journey</h3>
                 <p>I'm a passionate developer with over <strong>[X]</strong> years of experience creating innovative digital solutions. My journey began with a curiosity about how things work and evolved into a career dedicated to building elegant, user-centric applications.</p>
